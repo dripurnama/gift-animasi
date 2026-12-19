@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gift Animasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@1,600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="loader"><span>💗</span></div>
+<div id="bg" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
+<div class="snd glass"><button class="ib" id="muteBtn" aria-label="Mute / unmute"></button><input id="vol" type="range" min="0" max="1" step=".05" value=".6" aria-label="Volume"></div>
+
+<main>
+<section class="scene" id="stage">
+  <p id="subtitle"></p>
+  <h1 id="title"></h1>
+  <div class="float"><div class="tilt" id="tilt">
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open gift">
+      <div class="g-shadow"></div>
+      <div class="g-light"></div>
+      <div class="g-cat">
+        <div class="bubble glass" id="bubble"></div>
+        <svg viewBox="0 0 150 150" class="cat" id="cat">
+          <g class="arm"><ellipse cx="126" cy="100" rx="10" ry="17" class="cw" transform="rotate(-25 126 100)"/></g>
+          <ellipse cx="75" cy="120" rx="36" ry="30" class="cw"/>
+          <ellipse cx="30" cy="118" rx="10" ry="16" class="cw"/>
+          <path d="M30 60 L33 18 L62 40Z" class="cw"/><path d="M120 60 L117 18 L88 40Z" class="cw"/>
+          <path d="M37 50 L38 29 L52 40Z M113 50 L112 29 L98 40Z" fill="#ffb7cf"/>
+          <ellipse cx="75" cy="68" rx="50" ry="40" class="cw"/>
+          <path d="M70 30 v10 M75 28 v12 M80 30 v10" stroke="#f0c9a8" stroke-width="3" stroke-linecap="round"/>
+          <ellipse class="eye" cx="55" cy="68" rx="5" ry="7"/><ellipse class="eye" cx="95" cy="68" rx="5" ry="7"/>
+          <ellipse cx="44" cy="80" rx="8" ry="5" fill="#ff82a9" opacity=".45"/><ellipse cx="106" cy="80" rx="8" ry="5" fill="#ff82a9" opacity=".45"/>
+          <path d="M71 78 h8 l-4 5z" fill="#e94d89"/><path d="M75 83 v3 M75 86 q-5 5 -10 1 M75 86 q5 5 10 1" stroke="#7a2f55" fill="none" stroke-width="2" stroke-linecap="round"/>
+          <g><path d="M75 102 C58 92 52 112 60 116 C68 118 74 108 75 104Z M75 102 C92 92 98 112 90 116 C82 118 76 108 75 104Z" class="r"/><circle cx="75" cy="104" r="6" class="d"/></g>
+        </svg>
+      </div>
+      <div class="g-body"></div>
+      <div class="g-lid"><svg class="bow" viewBox="0 0 120 70"><path d="M60 45C30 70 0 55 8 25 16 0 50 20 60 40Z" class="r"/><path d="M60 45C90 70 120 55 112 25 104 0 70 20 60 40Z" class="r"/><path d="M60 40L40 68 52 66 60 52 68 66 80 68Z" class="d"/><circle cx="60" cy="42" r="9" class="d"/></svg></div>
+    </div>
+  </div></div>
+  <button class="btn" id="openBtn">OPEN YOUR SURPRISE 🎁</button>
+  <div class="items" id="items"></div>
+  <div class="actions" id="actions">
+    <button class="btn" id="letterBtn">READ MY LETTER</button>
+    <button class="btn ghost" id="flowerBtn">A FLOWER FOR YOU</button>
+    <button class="btn" id="finalBtn" hidden>ONE LAST SURPRISE ✨</button>
+  </div>
+</section>
+</main>
+
+<div class="ov" id="modal"><div class="m glass"><div class="m-art" id="mArt"></div><h3 id="mTitle"></h3><p id="mText"></p><button class="btn ghost" id="mExtra" hidden></button> <button class="btn" id="mBack">BACK</button></div></div>
+
+<div class="ov" id="letterOv"><button class="ib x" data-close="letterOv" aria-label="Close"></button>
+  <div class="stack"><div class="env"><div class="env-back"></div><div class="mini"></div><div class="env-front"></div><div class="flap"></div></div>
+  <article class="paper"><h3 id="lTitle"></h3><p id="lTo"></p><p id="lMsg" class="msg"></p><p id="lClose"></p><p id="lFrom" class="from"></p><p id="lDate"></p><button class="btn" data-close="letterOv">BACK</button></article></div></div>
+
+<div class="ov" id="flowerOv"><button class="ib x" data-close="flowerOv" aria-label="Close"></button>
+  <div class="fl-scene"><div class="fl-row" id="flRow"></div><p class="fl-msg" id="flMsg"></p><button class="btn" data-close="flowerOv">BACK</button></div></div>
+
+<div class="ov" id="finale"><div class="fin">
+  <div class="fl-row small" id="finFl"></div>
+  <h2 id="finTitle" aria-label="YOU ARE SOMEONE SPECIAL"></h2>
+  <p class="who" id="finName"></p><p id="finMsg"></p>
+  <div class="row"><button class="btn ghost" id="again">OPEN THE GIFT AGAIN</button><button class="btn" id="replay">REPLAY EXPERIENCE</button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="js/config.js"></script><script src="js/animations.js"></script><script src="js/gift.js"></script><script src="js/interactions.js"></script><script src="js/main.js"></script>
+</body></html>
